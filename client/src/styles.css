@@ -867,3 +867,4 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius
   .modal { border-radius: 14px 14px 0 0; max-height: 92vh; }
   .bars { gap: 4px; }
 }
+.demo-note { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }

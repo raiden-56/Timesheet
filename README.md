@@ -4,6 +4,9 @@ A web application where employees log their working hours on a calendar, submit 
 approval, apply for leave, and see the company holiday calendar. Managers approve timesheets and
 leave for their team; administrators manage employees, projects, leave policy and holidays.
 
+**Live demo:** https://raiden-56.github.io/Timesheet/ — a browser-only build: the API runs inside the page
+and data is saved in your browser, so it is for trying the app, not for team use.
+
 **Stack:** React 18 + Vite (frontend) · Node.js + Express 5 (API) · SQLite via Node's built-in `node:sqlite`
 (no database server to install) · JWT sign-in · bcrypt password hashing.
 
@@ -102,6 +105,18 @@ docker build -t timetrack .
 docker run -d -p 4000:4000 -e JWT_SECRET=change-me -v timetrack-data:/app/data --name timetrack timetrack
 docker logs timetrack       # shows the first administrator's one-time password
 ```
+
+### Option C — GitHub Pages demo (no server)
+
+```powershell
+npm run deploy:pages
+```
+
+Builds `vite.demo.config.js` into `dist-demo/` and force-pushes it to the `gh-pages` branch. In this build the real
+route modules from `server/` run in the browser: `client/demo/` swaps Node-only pieces for browser stand-ins (SQLite
+via sql.js/WebAssembly, a small Express-style router, plain demo tokens) and stores the database in `localStorage`.
+Each visitor gets their own sample data; **Reset demo data** on the login page or in the user menu starts over.
+Do not use this build for real data.
 
 ### Backups
 All data lives in one SQLite file (`data/timetrack.db`, plus `-wal`/`-shm` while running). Back up the `data/`

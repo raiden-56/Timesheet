@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Clock3, Eye, EyeOff, CalendarCheck, ShieldCheck, FileSpreadsheet, User, Briefcase, KeyRound } from 'lucide-react';
 import { useAuth } from '../context.jsx';
-import { api } from '../api.js';
+import { api, IS_DEMO } from '../api.js';
 import { Button, Field, StatusBadge } from '../components/ui.jsx';
 
 const DEMO = [
@@ -80,6 +80,14 @@ export default function Login() {
                 </button>
               );
             })}
+            {IS_DEMO && (
+              <p className="demo-note">
+                This demo runs entirely in your browser. Data is saved on this device only.{' '}
+                <button type="button" className="link-btn" onClick={() => import('@demo').then((m) => m.resetDemo())}>
+                  Reset demo data
+                </button>
+              </p>
+            )}
           </div>
         )}
       </div>

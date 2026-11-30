@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, CalendarClock, Plane, CalendarDays, CheckSquare, BarChart3, Users, FolderKanban,
-  Settings, Bell, LogOut, Menu, KeyRound, ChevronDown, Clock3, Search, CheckCircle2, XCircle, Send, Sparkles,
+  Settings, Bell, LogOut, Menu, KeyRound, RotateCcw, ChevronDown, Clock3, Search, CheckCircle2, XCircle, Send, Sparkles,
 } from 'lucide-react';
 import { useAuth, useToast } from '../context.jsx';
-import { api } from '../api.js';
+import { api, IS_DEMO } from '../api.js';
 import { Avatar } from './ui.jsx';
 import { TimerPill } from './Timer.jsx';
 import CommandPalette from './CommandPalette.jsx';
@@ -118,6 +118,9 @@ function UserMenu() {
             <span className="muted">{user.email}</span>
           </div>
           <button onClick={() => { setOpen(false); nav('/profile'); }}><KeyRound size={16} /> Profile & password</button>
+          {IS_DEMO && (
+            <button onClick={() => import('@demo').then((m) => m.resetDemo())}><RotateCcw size={16} /> Reset demo data</button>
+          )}
           <button onClick={logout}><LogOut size={16} /> Sign out</button>
         </div>
       )}
